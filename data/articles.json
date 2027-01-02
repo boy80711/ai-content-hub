@@ -1,1 +1,126 @@
-[]
+[
+  {
+    "id": "aaf20c5d6017",
+    "original_title": "How to regain control of your feed if you’re sticking with social media",
+    "original_url": "https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/",
+    "original_source": "AI News & Artificial Intelligence | TechCrunch",
+    "category": "Tech News",
+    "scraped_at": "2027-01-02T16:18:06.326492+00:00",
+    "published": "2027-01-01T18:00:00+00:00",
+    "title": "厭倦演算法推播？如果不打算退出社群平台，如何重新奪回動態牆主導權",
+    "summary": "徹底戒除社群媒體談何容易。若你對現有的推播內容感到疲乏，卻又尚未準備好完全抽離，可透過調整偏好設定、善用分組名單與定期清理追蹤對象，重新掌握動態牆的主導權。",
+    "content": "徹底告別社群媒體往往「說得容易，做得難」。現代人早已將社群平台融入社交、獲取新聞與專業工作之中，完全註銷帳號對許多人來說並不切實際。\n\n然而，無休止且令人焦慮的演算法推播，往往讓瀏覽動態牆變得疲憊不堪。如果你不想全盤放棄社群媒體，不妨透過以下關鍵策略主動「整頓」你的動態牆，讓演算法重新為你所用：\n\n### 1. 主動訓練與重置演算法\n演算法是依據你的互動行為演化的。當看見不感興趣、引發焦慮或純粹騙點閱的內容時，請果斷點擊「減少推薦」或「對此不感興趣」。同時，減少在負面貼文下留言或停留的時間，主動給予高質量內容按讚與分享，重新校準系統對你興趣的預測。\n\n### 2. 善用「最愛」與自訂清單（Lists）\n包含 X（前 Twitter）、Instagram 與 Facebook 等多數主流平台，皆提供將特定帳號加入「最愛」或自訂「名單」的功能。善用這些篩選模式，能直接切換至非演算法干擾的純時間軸模式，只觀看核心親友或重要知識來源的更新。\n\n### 3. 定期執行數位「斷捨離」\n定期檢視並無情清理追蹤清單。取消追蹤或靜音那些不再引發共鳴、持續散布負能量或早已停止互動的帳號。動態牆上的雜音越少，留給高價值資訊的空間就越多。\n\n社群媒體應該是拓展視野與維繫連結的工具，而非被演算法牽著鼻子走的牢籠。透過刻意調整與使用習慣的改變，你完全可以在保留社群便利的同時，打造更健康清爽的數位空間。",
+    "tags": [
+      "社群媒體",
+      "演算法",
+      "數位生活"
+    ],
+    "meta_description": "不想徹底退出社群平台，該如何擺脫演算法綁架？本文分享重訓推播偏好、善用自訂名單與數位斷捨離的實用方法，助你重掌動態牆控制權。"
+  },
+  {
+    "id": "b8a7259bde7e",
+    "original_title": "AI is coming up with math that even experts find strange",
+    "original_url": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
+    "original_source": "AI News & Artificial Intelligence | TechCrunch",
+    "category": "Tech News",
+    "scraped_at": "2027-01-02T16:18:06.326571+00:00",
+    "published": "2026-12-31T19:27:58+00:00",
+    "title": "連頂尖專家都感到陌生：AI 正在推導出前所未見的「奇異數學」",
+    "summary": "人工智慧不再只是重複或歸納人類的既有知識，最新研究與發展顯示，AI 正逐漸形成自己的獨特思維模式，甚至創造出連頂尖數學家都難以直觀理解的「新型數學邏輯」。",
+    "content": "隨著大型語言模型與形式化推理系統的快速演進，人工智慧（AI）正悄悄跨越一個歷史性的分水嶺：它不再只是重現人類已知的知識與演算法，而是開始展現出某種「原創思維」，甚至發展出一套讓頂級專家都感到陌生的全新數學推導路徑。\n\n### 跳脫人類直覺的「奇異邏輯」\n\n長久以來，數學研究仰賴人類的幾何直覺、符號美感與公理化體系。然而，當先進的 AI 模型（如結合強化學習與形式驗證的推論系統）被投入到未解難題或高維拓撲空間時，它們展現出的解題路徑往往極其反直覺。\n\n這些系統所推導出的解法，既非人類習慣的對稱性優美證明，也不是典型的 brute-force（暴力破解），而是一套充滿曲折、跳躍且邏輯自洽的高維網絡結構。部分參與審查的數學家形容，閱讀 AI 的推論過程「就像在觀察一種由外星文明發展出的數學符號體系」。\n\n### 是真發現還是新型運算特徵？\n\n這類現象引發了學術界熱烈的辯論：\n\n- **全新的數學範式**：支持者認為，人類的大腦受到三維空間演化與認知極限的制約，而神經網絡在高維潛在空間（Latent Space）中的搜索不受此限，因而能發現人類未曾涉足的數學真理。\n- **難以解釋的高維捷徑**：部分學者則保持謹慎，認為這可能是模型在龐大參數空間中找到的局部最優特化路徑，本質上只是高度複雜的數值關聯，尚需更嚴謹的形式化證明將其翻譯為人類可理解的語言。\n\n### 人機協同科研的新紀元\n\n無論這套「奇異數學」最終會被歸類為全新學派還是特殊的運算捷徑，它都標誌著科學研究模式的典範轉移。未來的科學家角色可能將從「主導推導者」轉變為「AI 發現的解讀者與轉譯者」，在人機思維的碰撞中，重新定義我們對宇宙與邏輯本質的認知邊界。",
+    "tags": [
+      "人工智慧",
+      "前沿科技",
+      "機器學習"
+    ],
+    "meta_description": "AI 不再只是模仿人類，最新研究發現 AI 正在推導出突破傳統邏輯與專家直覺的「奇異數學」，預示人機協同科研的新時代即將來臨。"
+  },
+  {
+    "id": "d4d85aefa59b",
+    "original_title": "The AI graveyard: a running list of projects and startups that didn’t make it",
+    "original_url": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
+    "original_source": "AI News & Artificial Intelligence | TechCrunch",
+    "category": "Tech News",
+    "scraped_at": "2027-01-02T16:18:06.326622+00:00",
+    "published": "2026-12-31T18:30:00+00:00",
+    "title": "AI 專案陣亡錄：盤點退場、延宕與未達預期的生成式 AI 計畫與新創",
+    "summary": "從蘋果多次推遲的全新 Siri AI 體驗，到 OpenAI 推進「超級應用」過程中的混亂，生成式 AI 熱潮在歷經瘋狂投資後，也迎來了殘酷的洗牌期。本文整理近年來宣告終止或表現遠低於預期的指標性 AI 專案。",
+    "content": "自 ChatGPT 引爆全球生成式人工智慧（Generative AI）熱潮以來，科技巨頭與新創公司無不傾注數十億美元，爭奪下一代人機互動的主導權。然而，高昂的模型推論成本、未經市場驗證的商業模式，以及被過度吹捧的產品承諾，正讓越來越多專案墜入「AI 陣亡錄」（AI Graveyard）。\n\n### 巨頭的承諾與挫敗\n\n即使是資源最雄厚的科技巨頭，在落地尖端 AI 時也頻頻踢到鐵板：\n\n* **蘋果（Apple）Siri 的多次延遲**：蘋果在宣傳 Apple Intelligence 時，描繪了具備深刻上下文理解能力的全新 Siri，但受限於端側算力、隱私架構及工程複雜度，關鍵功能的推送時程一再推遲，讓期待體驗升級的用戶備感失望。\n* **OpenAI 的「超級應用」願景波折**：作為行業領頭羊，OpenAI 嘗試打造涵蓋搜尋、助理、辦公與多模態互動的「萬能超級應用（Super App）」，但在實際產品整合中，卻面臨使用者介面混亂、延遲過長以及定位不明確等痛點，推出節奏不如預期流暢。\n\n### 硬體新創的幻滅警訊\n\n除了軟體應用，試圖以專用硬體「取代智慧型手機」的 AI 專案更是重災區：\n\n* **獨立 AI 隨身裝置的困境**：如 Humane AI Pin 與 Rabbit r1 等主打環境感知、語音互動的穿戴裝置，在發售後迅速遭遇散熱不良、反應遲鈍及電池壽命短暫等批評。事實證明，在智慧型手機已經具備成熟生態的前提下，獨立 AI 硬體很難找到不可替代的立足點。\n\n### 狂熱退潮後的理性回歸\n\nAI 領域的陣亡名單不斷拉長，反映出市場正在從「盲目追求技術 Demo」過渡到「嚴格檢視實際商業價值（ROI）」的階段。缺乏穩定現金流、只依賴外接 API 包裝而成的套殼新創，以及無法解決使用者真實痛點的炫技型專案，將在資本收緊的浪潮中加速退場。\n\n這份「AI 陣亡錄」不僅是失敗案例的清單，更是整個科技產業在經歷非理性繁榮後，探索可持續 AI 應用生態的重要借鑑。",
+    "tags": [
+      "人工智慧",
+      "科技趨勢",
+      "創業投資"
+    ],
+    "meta_description": "盤點生成式 AI 熱潮下退場或未達預期的專案與新創名單，從蘋果 Siri 延宕到 AI 隨身硬體的瓶頸，解析 AI 浪潮下的淘汰賽與市場教訓。"
+  },
+  {
+    "id": "6d562174f0ed",
+    "original_title": "Alby Confirms Bitcoin Theft From Cloud Wallets, Tells Linked Self-Hosted Hubs to Shut Down",
+    "original_url": "https://thehackernews.com/2027/01/alby-confirms-bitcoin-theft-from-cloud.html",
+    "original_source": "The Hacker News",
+    "category": "Security",
+    "scraped_at": "2027-01-02T16:18:06.545422+00:00",
+    "published": "2027-01-02T12:30:52+00:00",
+    "title": "比特幣閃電網路錢包 Alby 驚傳遭駭：雲端錢包資金遭竊，官方呼籲自託管用戶立即停機",
+    "summary": "比特幣閃電網路錢包服務商 Alby 證實系統遭駭客入侵，部分 Alby Cloud 雲端代管用戶的資金遭到盜轉。官方已暫停旗下服務，並強烈呼籲有連結 Alby 帳號的自託管節點用戶立即關閉錢包以防範風險。",
+    "content": "比特幣閃電網路（Lightning Network）自託管錢包「Alby Hub」的開發商 Alby 於今日證實，其內部系統遭到未授權的駭客入侵，導致部分使用「Alby Cloud」代管服務的用戶資金遭到盜轉。\n\n### 雲端代管用戶受害，自託管用戶面臨潛在風險\n\n根據 Alby 發布的官方公告，攻擊者突破了其基礎設施，受害範圍包含託管於 Alby Cloud 上的部分熱錢包。雖然 Alby Hub 本身主打自託管架構，但為了簡化設定，許多用戶選擇使用 Alby 提供的雲端主機代管服務，這批用戶成為本次攻擊的主要受害者。\n\n作為預防措施，Alby 發出緊急警告：**凡是在自備硬體上運行 Alby Hub、且該節點已綁定 Alby 官方帳號的使用者，應立即將錢包節點關閉停機**，以避免潛在的連鎖外洩風險。\n\n### 官方緊急應變作為\n\n事件發生後，Alby 已迅速採取以下應變措施：\n\n- **中斷連線服務：** 已主動將受影響的雲端代管伺服器與相關線上服務下線，以阻止資金進一步流失。\n- **調查入侵途徑：** 資安團隊正在調查駭客取得存取權限的具體漏洞或管道，確認金鑰與身分驗證機制是否遭到全面外洩。\n- **建議自託管用戶處置：** 呼籲社群暫停節點運作，靜待官方進一步發布安全更新與修復指引。\n\n本次事件凸顯了即使採用「自託管（Self-custodial）」架構的加密產品，若在節點通訊、雲端輔助同步或帳號關聯服務中存在集中化依賴，依然可能暴露於傳統基礎設施遭入侵的連鎖資安風險中。",
+    "tags": [
+      "資安事件",
+      "加密貨幣",
+      "資安威脅"
+    ],
+    "meta_description": "比特幣閃電網路錢包 Alby 證實遭駭，Alby Cloud 用戶資金遭盜。官方已緊急停機並呼籲連結帳號的自託管用戶立即關閉節點。"
+  },
+  {
+    "id": "fc907531df08",
+    "original_title": "Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software",
+    "original_url": "https://thehackernews.com/2027/01/hackers-breach-almalinux-bug-tracker.html",
+    "original_source": "The Hacker News",
+    "category": "Security",
+    "scraped_at": "2027-01-02T16:18:06.545564+00:00",
+    "published": "2027-01-02T12:00:38+00:00",
+    "title": "AlmaLinux 臭蟲追蹤系統遭駭客入侵，疑因 MantisBT 軟體存在零日漏洞",
+    "summary": "開源企業級 Linux 發行版 AlmaLinux 的公開臭蟲追蹤系統遭攻擊者入侵，疑似因其使用的 MantisBT 軟體存在安全漏洞所致。官方已強制重設所有曾登入該系統的用戶密碼以確保帳號安全。",
+    "content": "企業級開源 Linux 發行版 AlmaLinux 日前發布資安通報，指出其公開臭蟲追蹤系統（Bug Tracker）遭外部攻擊者入侵。經初步調查，攻擊者疑似利用了該系統所使用的開源缺陷追蹤軟體 MantisBT 中的未知漏洞（疑似零日漏洞）。\n\n### 強制重設所有使用者密碼\n\n為防範潛在風險並保護社群用戶資料，AlmaLinux 團隊已採取緊急應變措施，強制重設所有曾登入過該臭蟲追蹤平台的帳號密碼。官方表示，受影響的使用者必須先重設密碼，方能重新登入 AlmaLinux 的中央帳號系統。\n\n### 事件影響與後續處置\n\n目前 AlmaLinux 團隊正持續針對入侵途徑進行鑑識與修補，並同步清查受影響的範圍。官方呼籲社群成員提高警覺，若在其他平台使用了相同或相似的密碼組合，應盡速更換，以防止憑證填充（Credential Stuffing）等二度攻擊發生。",
+    "tags": [
+      "資安事件",
+      "漏洞威脅",
+      "開源安全"
+    ],
+    "meta_description": "AlmaLinux 公開臭蟲追蹤系統疑遭駭客利用 MantisBT 軟體漏洞入侵，官方已緊急強制重設所有曾登入使用者的帳號密碼。"
+  },
+  {
+    "id": "38e83f44452c",
+    "original_title": "AI-Powered Autonomous Pentesting in 2027: Why Proof of Exploit Beats Vulnerability Count",
+    "original_url": "https://thehackernews.com/2027/01/ai-powered-autonomous-pentesting-in.html",
+    "original_source": "The Hacker News",
+    "category": "Security",
+    "scraped_at": "2027-01-02T16:18:06.545679+00:00",
+    "published": "2027-01-01T11:30:00+00:00",
+    "title": "AI 驅動的自主滲透測試新時代：為何「實證利用」比「漏洞數量」更具價值",
+    "summary": "隨著 AI 技術徹底改寫漏洞挖掘與安全防護流程，傳統定期滲透測試已無法因應動態環境。未來的資安重心正從單純統計漏洞數量，轉向透過「實證利用（Proof of Exploit）」驗證真實威脅與攻擊路徑。",
+    "content": "過去幾年來，隨著尖端人工智慧（Frontier AI）技術的迅速發展，漏洞挖掘的範式與資安防禦人員的日常維運發生了根本性的變革。在高度動態的雲端架構與快速迭代的軟體交付週期下，**自主滲透測試（Autonomous Penetration Testing）**已逐漸成為現代企業資安戰略中不可或缺的關鍵支柱。\n\n傳統每年或每季度進行一次的手動滲透測試，早已無法追趕持續整合／持續交付（CI/CD）流程中頻繁發布的應用程式更新，以及瞬息萬變的雲端基礎設施擴展。面對這種步調，企業需要具備持續性與高自動化特性的安全驗證機制。\n\n### 從「漏洞數量堆疊」走向「實證利用（Proof of Exploit）」\n\n長久以來，許多資安掃描工具與合規性評估往往以產出「漏洞數量（Vulnerability Count）」作為主要指標，導致安全營運中心（SOC）與開發團隊面臨嚴重的警報疲勞（Alert Fatigue）。充斥著數百項低風險或難以被實際串聯利用的靜態弱點清單，並無法反映企業真實的風險暴露水準。\n\n新一代由 AI 賦能的自主滲透測試重點在於**實證利用（Proof of Exploit, PoE）**：\n\n1. **攻擊路徑串聯驗證**：AI Agent 能像真實攻擊者一樣，模擬橫向移動（Lateral Movement）與特權提升，將多個低危弱點組合成致命的攻擊鏈。\n2. **消除誤報干擾**：只有在系統中成功達成利用並驗證權限取得時才發出高優先級告警，確保工程團隊專注於最具商業衝擊力的真實弱點。\n3. **持續性威脅暴露管理（CTEM）**：不再依賴特定時間點的切片檢查，而是透過 AI 自主代理人進行 24/7 的持續攻防模擬，動態評估環境防禦有效性。\n\n### 企業防禦策略的轉變\n\n面對 AI 攻擊代理人的自動化趨勢，被動等待季度報告的時代已經結束。資安團隊必須採用具備可操作驗證能力的智慧工具，將「能否被真正攻破並造成業務損害」作為修補資源分配的核心依據，才能在威脅行動者利用 AI 發動大規模自主攻擊前築起穩固防線。",
+    "tags": [
+      "滲透測試",
+      "人工智慧",
+      "漏洞分析"
+    ],
+    "meta_description": "探討 AI 驅動的自主滲透測試如何顛覆傳統資安檢測，將焦點從單純的漏洞數量轉向「實證利用（Proof of Exploit）」，協助企業有效抵禦現代動態攻擊。"
+  },
+  {
+    "id": "d6b646f19494",
+    "original_title": "SLMCoach: Context-Adaptive LM-Head Caching with Cross-Turn Reuse for Efficient Small Language Model Inference",
+    "original_url": "https://arxiv.org/abs/2612.49216",
+    "original_source": "cs.AI updates on arXiv.org",
+    "category": "AI Papers",
+    "scraped_at": "2027-01-02T16:18:07.001336+00:00",
+    "published": "2027-01-02T05:00:00+00:00",
+    "title": "邊緣推論新突破！SLMCoach 透過跨輪次 LM-Head 快取技術，大幅降低小語言模型 51% 記憶體佔用",
+    "summary": "為解決邊緣端小型語言模型（SLM）在推論時的記憶體與資料搬移瓶頸，新研究提出 SLMCoach 架構。透過捕捉多輪對話的時間局部性與詞表重用潛力，該技術成功將 LM-Head 記憶體佔用減少 99.2%，並將峰值 GPU 記憶體降低 51.5%。",
+    "content": "隨著邊緣運算裝置在隱私保護與低延遲應用的普及，小型語言模型（Small Language Models, SLMs）逐漸成為部署終端人工智慧的主流方案。然而，SLM 在終端裝置上的推論過程常受到記憶體佔用（Memory Footprint）與資料搬移開銷（Data-movement Overhead）的嚴格限制，其中依賴大型詞表的語言模型預測頭（Language Modeling Head, LM-head）更是最主要的效能瓶頸。\n\n### 傳統詞表縮減的盲點：忽略多輪對話的連續性\n\n現有的詞表縮減與最佳化方法通常將每個查詢（Query）視為獨立事件，完全忽視了多輪對話（Multi-turn Interaction）中天然存在的時間局部性（Temporal Locality）。在連續的對話情境中，前後輪次往往使用大量高度重疊的專業術語與詞彙，而獨立查詢載入的方式導致模型無法跨輪次重用 LM-head 的權重參數，產生大量不必要的資料搬移。\n\n### SLMCoach：上下文自適應的跨輪次快取架構\n\n為了解決此痛點，研究團隊形式化定義了「跨輪次 LM-head 快取問題」，並提出名為 **SLMCoach** 的自適應推論優化框架：\n\n1. **上下文連續性預測**：透過分析對話脈絡的語意演進，精準評估 LM-head 中特定詞彙權重列（Rows）在後續輪次的重用潛力。\n2. **動態快取更新機制**：在嚴格的記憶體預算限制下，選擇性保留高頻且具潛力的權重，並僅增量更新新輪次所需的參數，極大化減少連續查詢中的冗餘參數傳輸。\n\n### 關鍵實驗數據與成果驗證\n\n研究團隊在多輪對話基準測試（Multi-turn Dialogue Benchmark）上進行了實證評估，結果顯示 SLMCoach 展現出極高的效能優勢：\n\n* **LM-Head 佔用大幅縮減**：相比全量 LM-head 推論，LM-head 記憶體佔用減少達 **99.2%**。\n* **顯著降低顯存峰值**：裝置的峰值 GPU 記憶體（Peak GPU Memory）降低了 **51.5%**。\n* **資料傳輸開銷降至最低**：在維持相同回應保真度（Response Fidelity）的前提下，與獨立查詢載入（Query-isolated Loading）相比，LM-head 的資料傳輸量減少了 **7.5 倍**。\n\n### 總結與展望\n\nSLMCoach 證明了在多輪互動場景中，利用時間局部性進行參數層級的快取重用，能為資源極度受限的邊緣端推論帶來巨大的效率提升。這項技術不僅為端側 AI 助理與智慧終端設備的低功耗部署鋪平了道路，也為未來模型推論引擎的快取排程設計提供了嶄新的思路。",
+    "tags": [
+      "研發進展"
+    ],
+    "meta_description": "研究團隊推出 SLMCoach 框架，利用跨輪次對話的詞表局部性實施自適應 LM-Head 快取，成功降低 99.2% 的 LM-Head 佔用及 51.5% 的 GPU 峰值記憶體，加速邊緣小語言模型推論。"
+  }
+]
