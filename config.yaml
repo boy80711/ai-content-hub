@@ -2,6 +2,7 @@
   title: "AI Observatory"
   subtitle: "Daily AI News Auto-Curated by AI"
   url: "https://boy80711.github.io/ai-content-hub"
+  base_path: "/ai-content-hub"
   language: "zh-TW"
   articles_per_page: 12
 

@@ -4,6 +4,7 @@ import logging
 import markdown
 from datetime import datetime
 from pathlib import Path
+from urllib.parse import urlparse
 from jinja2 import Environment, FileSystemLoader
 
 logger = logging.getLogger(__name__)
@@ -11,6 +12,7 @@ logger = logging.getLogger(__name__)
 class SiteGenerator:
     def __init__(self, config):
         self.site = config.get("site", {})
+        self.base_path = self._resolve_base_path()
         self.output_dir = Path("output")
         self.templates_dir = Path("templates")
         self.per_page = self.site.get("articles_per_page", 12)
@@ -18,6 +20,19 @@ class SiteGenerator:
         self.env.filters["format_date"] = self._format_date
         self.env.filters["md_to_html"] = self._md_to_html
         self.env.filters["time_ago"] = self._time_ago
+
+    def _resolve_base_path(self):
+        raw = self.site.get("base_path")
+        if raw is None:
+            raw = urlparse(self.site.get("url", "")).path
+        cleaned = str(raw).strip().strip("/")
+        return f"/{cleaned}" if cleaned else ""
+
+    def _site_base_url(self):
+        parsed = urlparse(self.site.get("url", ""))
+        if parsed.scheme and parsed.netloc:
+            return f"{parsed.scheme}://{parsed.netloc}{self.base_path}"
+        return self.base_path
 
     def _format_date(self, s):
         if not s: return ""
@@ -60,28 +75,28 @@ class SiteGenerator:
     def _gen_index(self, articles, all_tags):
         tpl = self.env.get_template("index.html")
         total_pages = max(1, (len(articles) + self.per_page - 1) // self.per_page)
-        html = tpl.render(site=self.site, articles=articles[:self.per_page], all_tags=all_tags,
+        html = tpl.render(site=self.site, base_path=self.base_path, articles=articles[:self.per_page], all_tags=all_tags,
             page_num=1, total_pages=total_pages, has_prev=False, has_next=total_pages > 1)
         (self.output_dir / "index.html").write_text(html, encoding="utf-8")
 
     def _gen_article(self, article, all_tags):
         tpl = self.env.get_template("article.html")
-        html = tpl.render(site=self.site, article=article, all_tags=all_tags)
+        html = tpl.render(site=self.site, base_path=self.base_path, article=article, all_tags=all_tags)
         d = self.output_dir / f"article/{article['id']}"
         d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(html, encoding="utf-8")
 
     def _gen_rss(self, articles):
-        base = self.site.get("url", "")
+        base = self._site_base_url()
         title = self.site.get("title", "AI Hub")
         items = []
         for a in articles[:20]:
             items.append(f"  <item><title><![CDATA[{a.get('title','')}]]></title><link>{base}/article/{a['id']}/</link><description><![CDATA[{a.get('summary','')}]]></description><pubDate>{a.get('scraped_at','')}</pubDate></item>")
-        rss = '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>' + title + '</title><link>' + base + '</link><description>' + self.site.get("subtitle","") + '</description>\n' + '\n'.join(items) + '\n</channel></rss>'
+        rss = '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>' + title + '</title><link>' + base + '/</link><description>' + self.site.get("subtitle","") + '</description>\n' + '\n'.join(items) + '\n</channel></rss>'
         (self.output_dir / "rss.xml").write_text(rss, encoding="utf-8")
 
     def _gen_sitemap(self, articles):
-        base = self.site.get("url", "")
+        base = self._site_base_url()
         urls = ['  <url><loc>' + base + '/</loc></url>']
         urls += ['  <url><loc>' + base + '/article/' + a['id'] + '/</loc></url>' for a in articles]
         sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(urls) + '\n</urlset>'

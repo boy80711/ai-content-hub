@@ -84,10 +84,10 @@
 <body>
     <div class="page-wrapper">
         <header>
-            <a href="{{ '/' if site.url else './' }}" class="logo"><span>&#9670;</span> {{ site.title }}</a>
+            <a href="{{ base_path }}/" class="logo"><span>&#9670;</span> {{ site.title }}</a>
             <nav>
-                <a href="{{ '/' if site.url else './' }}">首頁</a>
-                <a href="{{ '/rss.xml' if site.url else './rss.xml' }}">RSS</a>
+                <a href="{{ base_path }}/">首頁</a>
+                <a href="{{ base_path }}/rss.xml">RSS</a>
             </nav>
         </header>
         {% block content %}{% endblock %}
