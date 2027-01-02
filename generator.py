@@ -35,27 +35,35 @@ class SiteGenerator:
         return self.base_path
 
     def _format_date(self, s):
-        if not s: return ""
-        try: return datetime.fromisoformat(s).strftime("%Y-%m-%d")
-        except: return s
+        if not s:
+            return ""
+        try:
+            return datetime.fromisoformat(s).strftime("%Y-%m-%d")
+        except (ValueError, TypeError):
+            return s
 
     def _time_ago(self, s):
-        if not s: return ""
+        if not s:
+            return ""
         try:
             dt = datetime.fromisoformat(s.replace("Z", "+00:00"))
             diff = datetime.now(dt.tzinfo) - dt
-            if diff.days > 30: return f"{diff.days//30}mo ago"
-            if diff.days > 0: return f"{diff.days}d ago"
-            h = diff.seconds // 3600
-            return f"{h}h ago" if h > 0 else "now"
-        except: return ""
+        except (ValueError, TypeError, AttributeError):
+            return ""
+        if diff.days > 30:
+            return f"{diff.days // 30}mo ago"
+        if diff.days > 0:
+            return f"{diff.days}d ago"
+        h = diff.seconds // 3600
+        return f"{h}h ago" if h > 0 else "now"
 
     def _md_to_html(self, text):
         return markdown.markdown(text, extensions=["extra", "codehilite"])
 
     def _load_articles(self):
         p = Path("data/articles.json")
-        if not p.exists(): return []
+        if not p.exists():
+            return []
         with open(p, encoding="utf-8") as f:
             articles = json.load(f)
         articles.sort(key=lambda a: a.get("scraped_at", a.get("published", "")), reverse=True)
@@ -64,7 +72,8 @@ class SiteGenerator:
     def generate(self):
         articles = self._load_articles()
         all_tags = sorted({t for a in articles for t in a.get("tags", [])})
-        if self.output_dir.exists(): shutil.rmtree(self.output_dir)
+        if self.output_dir.exists():
+            shutil.rmtree(self.output_dir)
         self.output_dir.mkdir(parents=True)
         self._gen_index(articles, all_tags)
         for a in articles:
