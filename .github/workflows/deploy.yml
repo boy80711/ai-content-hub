@@ -6,17 +6,38 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-
-permissions:
-  contents: write
-  pages: write
+  pull_request:
+    branches: [main]
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
 jobs:
-  build-and-deploy:
+  check:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+          cache-dependency-path: 'requirements*.txt'
+      - name: Install dependencies
+        run: pip install -r requirements.txt -r requirements-dev.txt
+      - name: Lint with ruff
+        run: ruff check .
+      - name: Run tests
+        run: pytest
+
+  build-and-deploy:
+    needs: check
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,9 +53,11 @@ jobs:
         run: |
           git config user.name "AI Bot"
           git config user.email "bot@ai-content-hub"
-          git add data/ || true
-          git diff --staged --quiet || git commit -m "auto update $(date +%Y-%m-%d)"
-          git push || true
+          git add data/
+          if ! git diff --staged --quiet; then
+            git commit -m "auto update $(date +%Y-%m-%d)"
+            git push
+          fi
       - name: Deploy to Pages
         uses: peaceiris/actions-gh-pages@v4
         with:

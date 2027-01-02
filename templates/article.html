@@ -4,7 +4,7 @@
 {% block content %}
 <article>
     <div class="article-header">
-        <a href="{{ '/' if site.url else '../' }}" class="article-back">&larr; 返回首頁</a>
+        <a href="{{ base_path }}/" class="article-back">&larr; 返回首頁</a>
         <div class="card-tags">{% for tag in article.tags %}<span class="card-tag">{{ tag }}</span>{% endfor %}</div>
         <h1>{{ article.title }}</h1>
         <div class="article-meta-bar">

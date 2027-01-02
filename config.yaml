@@ -2,13 +2,14 @@
   title: "AI Observatory"
   subtitle: "Daily AI News Auto-Curated by AI"
   url: "https://boy80711.github.io/ai-content-hub"
+  base_path: "/ai-content-hub"
   language: "zh-TW"
   articles_per_page: 12
 
 ai:
   provider: "gemini"
   gemini_api_key: "${GEMINI_API_KEY}"
-  gemini_model: "gemini-2.0-flash"
+  gemini_model: "gemini-3.8-flash"
 
 feeds:
   - url: "https://blog.google/technology/ai/rss/"
