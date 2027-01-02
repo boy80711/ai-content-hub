@@ -58,7 +58,6 @@ def main():
         logger.error("GEMINI_API_KEY not set! Check repo Settings > Secrets > Actions")
         raise SystemExit(1)
 
-    logger.info(f"API Key starts with: {key[:8]}...")
     logger.info(f"Model: {ai_cfg.get('gemini_model', 'unknown')}")
     logger.info(f"Feeds: {len(config.get('feeds', []))}")
 
