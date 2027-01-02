@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Observatory</title>
+    <meta name="description" content="Daily AI News Auto-Curated by AI">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;800&family=Crimson+Pro:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root{--bg:#06060a;--surface:#0e0e14;--card:#14141c;--card-hover:#1a1a24;--border:#1e1e2a;--border-light:#2a2a38;--accent:#c9a84c;--accent-dim:#8a7230;--accent-glow:rgba(201,168,76,0.08);--text:#e4e0d8;--text-secondary:#a09888;--text-muted:#605850;--text-faint:#3a3530;--tag-bg:rgba(201,168,76,0.1);--tag-border:rgba(201,168,76,0.2);--radius:6px;--radius-lg:12px;--font-display:'Playfair Display',Georgia,serif;--font-body:'Crimson Pro','Noto Serif TC',serif;--font-mono:'JetBrains Mono',monospace;--max-width:1200px;--header-height:72px}
+        *{margin:0;padding:0;box-sizing:border-box}
+        html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+        body{font-family:var(--font-body);font-size:17px;line-height:1.7;color:var(--text);background:var(--bg);min-height:100vh}
+        body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 800px 600px at 15% 20%,rgba(201,168,76,0.03) 0%,transparent 70%25),radial-gradient(ellipse 600px 400px at 85% 80%25,rgba(100,80,180,0.02) 0%,transparent 70%25)}
+        body::after{content:'';position:fixed;inset:0;opacity:0.025;pointer-events:none;z-index:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+        .page-wrapper{position:relative;z-index:1}
+        header{position:sticky;top:0;z-index:100;height:var(--header-height);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,4vw,48px);background:rgba(6,6,10,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+        .logo{font-family:var(--font-display);font-size:1.35rem;font-weight:700;color:var(--text);text-decoration:none;letter-spacing:-0.02em}
+        .logo span{color:var(--accent)}
+        nav{display:flex;align-items:center;gap:8px}
+        nav a{font-family:var(--font-mono);font-size:0.72rem;color:var(--text-muted);text-decoration:none;padding:6px 14px;border-radius:100px;transition:all 0.25s ease;letter-spacing:0.04em;text-transform:uppercase}
+        nav a:hover{color:var(--accent);background:var(--accent-glow)}
+        .hero{padding:clamp(60px,10vh,120px) clamp(20px,4vw,48px) clamp(40px,6vh,80px);max-width:var(--max-width);margin:0 auto}
+        .hero-label{font-family:var(--font-mono);font-size:0.7rem;font-weight:300;color:var(--accent);text-transform:uppercase;letter-spacing:0.2em;margin-bottom:20px;opacity:0;animation:fadeUp 0.6s ease forwards}
+        .hero h1{font-family:var(--font-display);font-size:clamp(2.4rem,5vw,4rem);font-weight:800;line-height:1.1;color:var(--text);letter-spacing:-0.03em;max-width:700px;opacity:0;animation:fadeUp 0.6s ease 0.1s forwards}
+        .hero h1 em{font-style:italic;color:var(--accent)}
+        .hero-sub{margin-top:20px;font-size:1.1rem;font-weight:300;color:var(--text-secondary);max-width:550px;opacity:0;animation:fadeUp 0.6s ease 0.2s forwards}
+        .hero-meta{margin-top:32px;display:flex;gap:32px;opacity:0;animation:fadeUp 0.6s ease 0.3s forwards}
+        .hero-stat{font-family:var(--font-mono);font-size:0.75rem;color:var(--text-muted)}
+        .hero-stat strong{color:var(--accent);font-weight:400}
+        .filter-bar{max-width:var(--max-width);margin:0 auto;padding:0 clamp(20px,4vw,48px) 32px;display:flex;flex-wrap:wrap;gap:8px;opacity:0;animation:fadeUp 0.6s ease 0.35s forwards}
+        .filter-btn{font-family:var(--font-mono);font-size:0.68rem;padding:5px 14px;border:1px solid var(--border);border-radius:100px;background:transparent;color:var(--text-muted);cursor:pointer;transition:all 0.2s ease}
+        .filter-btn:hover,.filter-btn.active{border-color:var(--accent);color:var(--accent);background:var(--accent-glow)}
+        .divider{max-width:var(--max-width);margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+        .divider hr{border:none;height:1px;background:var(--border)}
+        .articles-grid{max-width:var(--max-width);margin:0 auto;padding:32px clamp(20px,4vw,48px) 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px}
+        .article-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:14px;transition:all 0.35s cubic-bezier(0.23,1,0.32,1);position:relative;overflow:hidden;opacity:0;animation:fadeUp 0.5s ease forwards}
+        .article-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent-dim),var(--accent),var(--accent-dim));opacity:0;transition:opacity 0.35s ease}
+        .article-card:hover{border-color:var(--border-light);background:var(--card-hover);transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,0.3)}
+        .article-card:hover::before{opacity:1}
+        .article-card:nth-child(1){animation-delay:0.05s}.article-card:nth-child(2){animation-delay:0.1s}.article-card:nth-child(3){animation-delay:0.15s}.article-card:nth-child(4){animation-delay:0.2s}.article-card:nth-child(5){animation-delay:0.25s}.article-card:nth-child(6){animation-delay:0.3s}
+        .card-meta{display:flex;align-items:center;justify-content:space-between;gap:12px}
+        .card-tags{display:flex;gap:6px;flex-wrap:wrap}
+        .card-tag{font-family:var(--font-mono);font-size:0.62rem;padding:3px 10px;border-radius:100px;background:var(--tag-bg);border:1px solid var(--tag-border);color:var(--accent)}
+        .card-date{font-family:var(--font-mono);font-size:0.65rem;color:var(--text-faint);white-space:nowrap}
+        .card-title{font-family:var(--font-display);font-size:1.25rem;font-weight:600;line-height:1.35;color:var(--text)}
+        .card-summary{font-size:0.95rem;font-weight:300;color:var(--text-secondary);line-height:1.65;flex:1}
+        .card-source{font-family:var(--font-mono);font-size:0.65rem;color:var(--text-faint);display:flex;align-items:center;gap:6px}
+        .card-source::before{content:'';width:4px;height:4px;border-radius:50%25;background:var(--accent-dim)}
+        .empty-state{grid-column:1/-1;text-align:center;padding:80px 20px;color:var(--text-muted);font-family:var(--font-display);font-size:1.3rem}
+        footer{max-width:var(--max-width);margin:0 auto;padding:40px clamp(20px,4vw,48px) 60px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+        .footer-left{font-family:var(--font-mono);font-size:0.7rem;color:var(--text-faint)}
+        .footer-right{font-family:var(--font-mono);font-size:0.65rem;color:var(--text-faint)}
+        .footer-right a{color:var(--accent-dim);text-decoration:none}
+        .footer-right a:hover{color:var(--accent)}
+        @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+        .article-header{max-width:780px;margin:0 auto;padding:clamp(40px,8vh,100px) clamp(20px,4vw,48px) 40px}
+        .article-back{font-family:var(--font-mono);font-size:0.72rem;color:var(--text-muted);text-decoration:none;display:inline-flex;align-items:center;gap:8px;margin-bottom:40px;transition:color 0.2s}
+        .article-back:hover{color:var(--accent)}
+        .article-header .card-tags{margin-bottom:16px}
+        .article-header h1{font-family:var(--font-display);font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;line-height:1.2;color:var(--text);opacity:0;animation:fadeUp 0.6s ease 0.1s forwards}
+        .article-meta-bar{margin-top:24px;display:flex;flex-wrap:wrap;gap:20px;font-family:var(--font-mono);font-size:0.7rem;color:var(--text-muted);opacity:0;animation:fadeUp 0.6s ease 0.2s forwards}
+        .article-body{max-width:780px;margin:0 auto;padding:20px clamp(20px,4vw,48px) 80px;opacity:0;animation:fadeUp 0.6s ease 0.3s forwards}
+        .article-body h2{font-family:var(--font-display);font-size:1.6rem;font-weight:600;margin:48px 0 16px;color:var(--text)}
+        .article-body h3{font-family:var(--font-display);font-size:1.25rem;font-weight:600;margin:36px 0 12px;color:var(--text)}
+        .article-body p{margin-bottom:20px;color:var(--text-secondary);font-weight:300;font-size:1.05rem}
+        .article-body strong{color:var(--text);font-weight:500}
+        .article-body ul,.article-body ol{margin:0 0 20px 24px;color:var(--text-secondary)}
+        .article-body li{margin-bottom:8px;font-weight:300}
+        .article-body blockquote{border-left:3px solid var(--accent-dim);padding:12px 24px;margin:24px 0;background:var(--accent-glow);border-radius:0 var(--radius) var(--radius) 0}
+        .article-body blockquote p{color:var(--text);font-style:italic;margin-bottom:0}
+        .article-body code{font-family:var(--font-mono);font-size:0.85em;background:var(--surface);padding:2px 8px;border-radius:4px;color:var(--accent)}
+        .article-body pre{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;overflow-x:auto;margin:24px 0}
+        .article-body pre code{background:none;padding:0;font-size:0.82rem;color:var(--text-secondary)}
+        .original-link{margin-top:48px;padding:20px 24px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);font-family:var(--font-mono);font-size:0.78rem}
+        .original-link a{color:var(--accent);text-decoration:none}
+        .original-link a:hover{text-decoration:underline}
+        @media(max-width:768px){.articles-grid{grid-template-columns:1fr}.hero-meta{flex-direction:column;gap:8px}footer{flex-direction:column;text-align:center}}
+    </style>
+    
+</head>
+<body>
+    <div class="page-wrapper">
+        <header>
+            <a href="/ai-content-hub/" class="logo"><span>&#9670;</span> AI Observatory</a>
+            <nav>
+                <a href="/ai-content-hub/">首頁</a>
+                <a href="/ai-content-hub/rss.xml">RSS</a>
+            </nav>
+        </header>
+        
+<section class="hero">
+    <div class="hero-label">Auto-curated by AI &middot; Updated Daily</div>
+    <h1>追蹤每一個<br><em>改變世界</em>的 AI 瞬間</h1>
+    <p class="hero-sub">Daily AI News Auto-Curated by AI  由 AI 自動抓取、改寫、分類，每日為你精選最有價值的 AI 資訊。</p>
+    <div class="hero-meta">
+        <div class="hero-stat"><strong>7</strong> 篇文章</div>
+        <div class="hero-stat"><strong>16</strong> 個主題</div>
+        <div class="hero-stat">Powered by <strong>AI</strong></div>
+    </div>
+</section>
+
+<div class="filter-bar">
+    <button class="filter-btn active" onclick="filterArticles('all')">全部</button>
+    
+    <button class="filter-btn" onclick="filterArticles('人工智慧')">人工智慧</button>
+    
+    <button class="filter-btn" onclick="filterArticles('前沿科技')">前沿科技</button>
+    
+    <button class="filter-btn" onclick="filterArticles('創業投資')">創業投資</button>
+    
+    <button class="filter-btn" onclick="filterArticles('加密貨幣')">加密貨幣</button>
+    
+    <button class="filter-btn" onclick="filterArticles('數位生活')">數位生活</button>
+    
+    <button class="filter-btn" onclick="filterArticles('機器學習')">機器學習</button>
+    
+    <button class="filter-btn" onclick="filterArticles('滲透測試')">滲透測試</button>
+    
+    <button class="filter-btn" onclick="filterArticles('漏洞分析')">漏洞分析</button>
+    
+    <button class="filter-btn" onclick="filterArticles('漏洞威脅')">漏洞威脅</button>
+    
+    <button class="filter-btn" onclick="filterArticles('演算法')">演算法</button>
+    
+    <button class="filter-btn" onclick="filterArticles('研發進展')">研發進展</button>
+    
+    <button class="filter-btn" onclick="filterArticles('社群媒體')">社群媒體</button>
+    
+    <button class="filter-btn" onclick="filterArticles('科技趨勢')">科技趨勢</button>
+    
+    <button class="filter-btn" onclick="filterArticles('資安事件')">資安事件</button>
+    
+    <button class="filter-btn" onclick="filterArticles('資安威脅')">資安威脅</button>
+    
+    <button class="filter-btn" onclick="filterArticles('開源安全')">開源安全</button>
+    
+</div>
+
+<div class="divider"><hr></div>
+<div class="articles-grid" id="articles-grid">
+    
+    <a href="/ai-content-hub/article/d6b646f19494/" class="article-card" data-tags="研發進展">
+        <div class="card-meta">
+            <div class="card-tags"><span class="card-tag">研發進展</span></div>
+            <span class="card-date">now</span>
+        </div>
+        <h2 class="card-title">邊緣推論新突破！SLMCoach 透過跨輪次 LM-Head 快取技術，大幅降低小語言模型 51% 記憶體佔用</h2>
+        <p class="card-summary">為解決邊緣端小型語言模型（SLM）在推論時的記憶體與資料搬移瓶頸，新研究提出 SLMCoach 架構。透過捕捉多輪對話的時間局部性與詞表重用潛力，該技術成功將 LM-Head 記憶體佔用減少 99.2%，並將峰值 GPU 記憶體降低 51.5%。</p>
+        <span class="card-source">cs.AI updates on arXiv.org</span>
+    </a>
+    
+    <a href="/ai-content-hub/article/38e83f44452c/" class="article-card" data-tags="滲透測試,人工智慧,漏洞分析">
+        <div class="card-meta">
+            <div class="card-tags"><span class="card-tag">滲透測試</span><span class="card-tag">人工智慧</span></div>
+            <span class="card-date">now</span>
+        </div>
+        <h2 class="card-title">AI 驅動的自主滲透測試新時代：為何「實證利用」比「漏洞數量」更具價值</h2>
+        <p class="card-summary">隨著 AI 技術徹底改寫漏洞挖掘與安全防護流程，傳統定期滲透測試已無法因應動態環境。未來的資安重心正從單純統計漏洞數量，轉向透過「實證利用（Proof of Exploit）」驗證真實威脅與攻擊路徑。</p>
+        <span class="card-source">The Hacker News</span>
+    </a>
+    
+    <a href="/ai-content-hub/article/fc907531df08/" class="article-card" data-tags="資安事件,漏洞威脅,開源安全">
+        <div class="card-meta">
+            <div class="card-tags"><span class="card-tag">資安事件</span><span class="card-tag">漏洞威脅</span></div>
+            <span class="card-date">now</span>
+        </div>
+        <h2 class="card-title">AlmaLinux 臭蟲追蹤系統遭駭客入侵，疑因 MantisBT 軟體存在零日漏洞</h2>
+        <p class="card-summary">開源企業級 Linux 發行版 AlmaLinux 的公開臭蟲追蹤系統遭攻擊者入侵，疑似因其使用的 MantisBT 軟體存在安全漏洞所致。官方已強制重設所有曾登入該系統的用戶密碼以確保帳號安全。</p>
+        <span class="card-source">The Hacker News</span>
+    </a>
+    
+    <a href="/ai-content-hub/article/6d562174f0ed/" class="article-card" data-tags="資安事件,加密貨幣,資安威脅">
+        <div class="card-meta">
+            <div class="card-tags"><span class="card-tag">資安事件</span><span class="card-tag">加密貨幣</span></div>
+            <span class="card-date">now</span>
+        </div>
+        <h2 class="card-title">比特幣閃電網路錢包 Alby 驚傳遭駭：雲端錢包資金遭竊，官方呼籲自託管用戶立即停機</h2>
+        <p class="card-summary">比特幣閃電網路錢包服務商 Alby 證實系統遭駭客入侵，部分 Alby Cloud 雲端代管用戶的資金遭到盜轉。官方已暫停旗下服務，並強烈呼籲有連結 Alby 帳號的自託管節點用戶立即關閉錢包以防範風險。</p>
+        <span class="card-source">The Hacker News</span>
+    </a>
+    
+    <a href="/ai-content-hub/article/d4d85aefa59b/" class="article-card" data-tags="人工智慧,科技趨勢,創業投資">
+        <div class="card-meta">
+            <div class="card-tags"><span class="card-tag">人工智慧</span><span class="card-tag">科技趨勢</span></div>
+            <span class="card-date">now</span>
+        </div>
+        <h2 class="card-title">AI 專案陣亡錄：盤點退場、延宕與未達預期的生成式 AI 計畫與新創</h2>
+        <p class="card-summary">從蘋果多次推遲的全新 Siri AI 體驗，到 OpenAI 推進「超級應用」過程中的混亂，生成式 AI 熱潮在歷經瘋狂投資後，也迎來了殘酷的洗牌期。本文整理近年來宣告終止或表現遠低於預期的指標性 AI 專案。</p>
+        <span class="card-source">AI News &amp; Artificial Intelligence | TechCrunch</span>
+    </a>
+    
+    <a href="/ai-content-hub/article/b8a7259bde7e/" class="article-card" data-tags="人工智慧,前沿科技,機器學習">
+        <div class="card-meta">
+            <div class="card-tags"><span class="card-tag">人工智慧</span><span class="card-tag">前沿科技</span></div>
+            <span class="card-date">now</span>
+        </div>
+        <h2 class="card-title">連頂尖專家都感到陌生：AI 正在推導出前所未見的「奇異數學」</h2>
+        <p class="card-summary">人工智慧不再只是重複或歸納人類的既有知識，最新研究與發展顯示，AI 正逐漸形成自己的獨特思維模式，甚至創造出連頂尖數學家都難以直觀理解的「新型數學邏輯」。</p>
+        <span class="card-source">AI News &amp; Artificial Intelligence | TechCrunch</span>
+    </a>
+    
+    <a href="/ai-content-hub/article/aaf20c5d6017/" class="article-card" data-tags="社群媒體,演算法,數位生活">
+        <div class="card-meta">
+            <div class="card-tags"><span class="card-tag">社群媒體</span><span class="card-tag">演算法</span></div>
+            <span class="card-date">now</span>
+        </div>
+        <h2 class="card-title">厭倦演算法推播？如果不打算退出社群平台，如何重新奪回動態牆主導權</h2>
+        <p class="card-summary">徹底戒除社群媒體談何容易。若你對現有的推播內容感到疲乏，卻又尚未準備好完全抽離，可透過調整偏好設定、善用分組名單與定期清理追蹤對象，重新掌握動態牆的主導權。</p>
+        <span class="card-source">AI News &amp; Artificial Intelligence | TechCrunch</span>
+    </a>
+    
+</div>
+
+        <footer>
+            <div class="footer-left">AI Observatory  Daily AI News Auto-Curated by AI</div>
+            <div class="footer-right">由 AI 自動生成 &middot; <a href="https://github.com" target="_blank">GitHub Pages</a></div>
+        </footer>
+    </div>
+    
+<script>
+function filterArticles(tag){
+    document.querySelectorAll('.article-card').forEach(c=>{c.style.display=(tag==='all')?'':((c.dataset.tags||'').includes(tag)?'':'none')});
+    document.querySelectorAll('.filter-btn').forEach(b=>{b.classList.toggle('active',b.textContent.trim()===(tag==='all'?'全部':tag))});
+}
+</script>
+
+</body>
+</html>

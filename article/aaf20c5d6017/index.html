@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>厭倦演算法推播？如果不打算退出社群平台，如何重新奪回動態牆主導權  AI Observatory</title>
+    <meta name="description" content="不想徹底退出社群平台，該如何擺脫演算法綁架？本文分享重訓推播偏好、善用自訂名單與數位斷捨離的實用方法，助你重掌動態牆控制權。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;800&family=Crimson+Pro:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root{--bg:#06060a;--surface:#0e0e14;--card:#14141c;--card-hover:#1a1a24;--border:#1e1e2a;--border-light:#2a2a38;--accent:#c9a84c;--accent-dim:#8a7230;--accent-glow:rgba(201,168,76,0.08);--text:#e4e0d8;--text-secondary:#a09888;--text-muted:#605850;--text-faint:#3a3530;--tag-bg:rgba(201,168,76,0.1);--tag-border:rgba(201,168,76,0.2);--radius:6px;--radius-lg:12px;--font-display:'Playfair Display',Georgia,serif;--font-body:'Crimson Pro','Noto Serif TC',serif;--font-mono:'JetBrains Mono',monospace;--max-width:1200px;--header-height:72px}
+        *{margin:0;padding:0;box-sizing:border-box}
+        html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+        body{font-family:var(--font-body);font-size:17px;line-height:1.7;color:var(--text);background:var(--bg);min-height:100vh}
+        body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 800px 600px at 15% 20%,rgba(201,168,76,0.03) 0%,transparent 70%25),radial-gradient(ellipse 600px 400px at 85% 80%25,rgba(100,80,180,0.02) 0%,transparent 70%25)}
+        body::after{content:'';position:fixed;inset:0;opacity:0.025;pointer-events:none;z-index:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+        .page-wrapper{position:relative;z-index:1}
+        header{position:sticky;top:0;z-index:100;height:var(--header-height);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,4vw,48px);background:rgba(6,6,10,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+        .logo{font-family:var(--font-display);font-size:1.35rem;font-weight:700;color:var(--text);text-decoration:none;letter-spacing:-0.02em}
+        .logo span{color:var(--accent)}
+        nav{display:flex;align-items:center;gap:8px}
+        nav a{font-family:var(--font-mono);font-size:0.72rem;color:var(--text-muted);text-decoration:none;padding:6px 14px;border-radius:100px;transition:all 0.25s ease;letter-spacing:0.04em;text-transform:uppercase}
+        nav a:hover{color:var(--accent);background:var(--accent-glow)}
+        .hero{padding:clamp(60px,10vh,120px) clamp(20px,4vw,48px) clamp(40px,6vh,80px);max-width:var(--max-width);margin:0 auto}
+        .hero-label{font-family:var(--font-mono);font-size:0.7rem;font-weight:300;color:var(--accent);text-transform:uppercase;letter-spacing:0.2em;margin-bottom:20px;opacity:0;animation:fadeUp 0.6s ease forwards}
+        .hero h1{font-family:var(--font-display);font-size:clamp(2.4rem,5vw,4rem);font-weight:800;line-height:1.1;color:var(--text);letter-spacing:-0.03em;max-width:700px;opacity:0;animation:fadeUp 0.6s ease 0.1s forwards}
+        .hero h1 em{font-style:italic;color:var(--accent)}
+        .hero-sub{margin-top:20px;font-size:1.1rem;font-weight:300;color:var(--text-secondary);max-width:550px;opacity:0;animation:fadeUp 0.6s ease 0.2s forwards}
+        .hero-meta{margin-top:32px;display:flex;gap:32px;opacity:0;animation:fadeUp 0.6s ease 0.3s forwards}
+        .hero-stat{font-family:var(--font-mono);font-size:0.75rem;color:var(--text-muted)}
+        .hero-stat strong{color:var(--accent);font-weight:400}
+        .filter-bar{max-width:var(--max-width);margin:0 auto;padding:0 clamp(20px,4vw,48px) 32px;display:flex;flex-wrap:wrap;gap:8px;opacity:0;animation:fadeUp 0.6s ease 0.35s forwards}
+        .filter-btn{font-family:var(--font-mono);font-size:0.68rem;padding:5px 14px;border:1px solid var(--border);border-radius:100px;background:transparent;color:var(--text-muted);cursor:pointer;transition:all 0.2s ease}
+        .filter-btn:hover,.filter-btn.active{border-color:var(--accent);color:var(--accent);background:var(--accent-glow)}
+        .divider{max-width:var(--max-width);margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+        .divider hr{border:none;height:1px;background:var(--border)}
+        .articles-grid{max-width:var(--max-width);margin:0 auto;padding:32px clamp(20px,4vw,48px) 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px}
+        .article-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:14px;transition:all 0.35s cubic-bezier(0.23,1,0.32,1);position:relative;overflow:hidden;opacity:0;animation:fadeUp 0.5s ease forwards}
+        .article-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent-dim),var(--accent),var(--accent-dim));opacity:0;transition:opacity 0.35s ease}
+        .article-card:hover{border-color:var(--border-light);background:var(--card-hover);transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,0.3)}
+        .article-card:hover::before{opacity:1}
+        .article-card:nth-child(1){animation-delay:0.05s}.article-card:nth-child(2){animation-delay:0.1s}.article-card:nth-child(3){animation-delay:0.15s}.article-card:nth-child(4){animation-delay:0.2s}.article-card:nth-child(5){animation-delay:0.25s}.article-card:nth-child(6){animation-delay:0.3s}
+        .card-meta{display:flex;align-items:center;justify-content:space-between;gap:12px}
+        .card-tags{display:flex;gap:6px;flex-wrap:wrap}
+        .card-tag{font-family:var(--font-mono);font-size:0.62rem;padding:3px 10px;border-radius:100px;background:var(--tag-bg);border:1px solid var(--tag-border);color:var(--accent)}
+        .card-date{font-family:var(--font-mono);font-size:0.65rem;color:var(--text-faint);white-space:nowrap}
+        .card-title{font-family:var(--font-display);font-size:1.25rem;font-weight:600;line-height:1.35;color:var(--text)}
+        .card-summary{font-size:0.95rem;font-weight:300;color:var(--text-secondary);line-height:1.65;flex:1}
+        .card-source{font-family:var(--font-mono);font-size:0.65rem;color:var(--text-faint);display:flex;align-items:center;gap:6px}
+        .card-source::before{content:'';width:4px;height:4px;border-radius:50%25;background:var(--accent-dim)}
+        .empty-state{grid-column:1/-1;text-align:center;padding:80px 20px;color:var(--text-muted);font-family:var(--font-display);font-size:1.3rem}
+        footer{max-width:var(--max-width);margin:0 auto;padding:40px clamp(20px,4vw,48px) 60px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+        .footer-left{font-family:var(--font-mono);font-size:0.7rem;color:var(--text-faint)}
+        .footer-right{font-family:var(--font-mono);font-size:0.65rem;color:var(--text-faint)}
+        .footer-right a{color:var(--accent-dim);text-decoration:none}
+        .footer-right a:hover{color:var(--accent)}
+        @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+        .article-header{max-width:780px;margin:0 auto;padding:clamp(40px,8vh,100px) clamp(20px,4vw,48px) 40px}
+        .article-back{font-family:var(--font-mono);font-size:0.72rem;color:var(--text-muted);text-decoration:none;display:inline-flex;align-items:center;gap:8px;margin-bottom:40px;transition:color 0.2s}
+        .article-back:hover{color:var(--accent)}
+        .article-header .card-tags{margin-bottom:16px}
+        .article-header h1{font-family:var(--font-display);font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;line-height:1.2;color:var(--text);opacity:0;animation:fadeUp 0.6s ease 0.1s forwards}
+        .article-meta-bar{margin-top:24px;display:flex;flex-wrap:wrap;gap:20px;font-family:var(--font-mono);font-size:0.7rem;color:var(--text-muted);opacity:0;animation:fadeUp 0.6s ease 0.2s forwards}
+        .article-body{max-width:780px;margin:0 auto;padding:20px clamp(20px,4vw,48px) 80px;opacity:0;animation:fadeUp 0.6s ease 0.3s forwards}
+        .article-body h2{font-family:var(--font-display);font-size:1.6rem;font-weight:600;margin:48px 0 16px;color:var(--text)}
+        .article-body h3{font-family:var(--font-display);font-size:1.25rem;font-weight:600;margin:36px 0 12px;color:var(--text)}
+        .article-body p{margin-bottom:20px;color:var(--text-secondary);font-weight:300;font-size:1.05rem}
+        .article-body strong{color:var(--text);font-weight:500}
+        .article-body ul,.article-body ol{margin:0 0 20px 24px;color:var(--text-secondary)}
+        .article-body li{margin-bottom:8px;font-weight:300}
+        .article-body blockquote{border-left:3px solid var(--accent-dim);padding:12px 24px;margin:24px 0;background:var(--accent-glow);border-radius:0 var(--radius) var(--radius) 0}
+        .article-body blockquote p{color:var(--text);font-style:italic;margin-bottom:0}
+        .article-body code{font-family:var(--font-mono);font-size:0.85em;background:var(--surface);padding:2px 8px;border-radius:4px;color:var(--accent)}
+        .article-body pre{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;overflow-x:auto;margin:24px 0}
+        .article-body pre code{background:none;padding:0;font-size:0.82rem;color:var(--text-secondary)}
+        .original-link{margin-top:48px;padding:20px 24px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);font-family:var(--font-mono);font-size:0.78rem}
+        .original-link a{color:var(--accent);text-decoration:none}
+        .original-link a:hover{text-decoration:underline}
+        @media(max-width:768px){.articles-grid{grid-template-columns:1fr}.hero-meta{flex-direction:column;gap:8px}footer{flex-direction:column;text-align:center}}
+    </style>
+    
+</head>
+<body>
+    <div class="page-wrapper">
+        <header>
+            <a href="/ai-content-hub/" class="logo"><span>&#9670;</span> AI Observatory</a>
+            <nav>
+                <a href="/ai-content-hub/">首頁</a>
+                <a href="/ai-content-hub/rss.xml">RSS</a>
+            </nav>
+        </header>
+        
+<article>
+    <div class="article-header">
+        <a href="/ai-content-hub/" class="article-back">&larr; 返回首頁</a>
+        <div class="card-tags"><span class="card-tag">社群媒體</span><span class="card-tag">演算法</span><span class="card-tag">數位生活</span></div>
+        <h1>厭倦演算法推播？如果不打算退出社群平台，如何重新奪回動態牆主導權</h1>
+        <div class="article-meta-bar">
+            <span>AI News &amp; Artificial Intelligence | TechCrunch</span>
+            <span>2027-01-02</span>
+            <span>分類：Tech News</span>
+        </div>
+    </div>
+    <div class="article-body">
+        <p>徹底告別社群媒體往往「說得容易，做得難」。現代人早已將社群平台融入社交、獲取新聞與專業工作之中，完全註銷帳號對許多人來說並不切實際。</p>
+<p>然而，無休止且令人焦慮的演算法推播，往往讓瀏覽動態牆變得疲憊不堪。如果你不想全盤放棄社群媒體，不妨透過以下關鍵策略主動「整頓」你的動態牆，讓演算法重新為你所用：</p>
+<h3>1. 主動訓練與重置演算法</h3>
+<p>演算法是依據你的互動行為演化的。當看見不感興趣、引發焦慮或純粹騙點閱的內容時，請果斷點擊「減少推薦」或「對此不感興趣」。同時，減少在負面貼文下留言或停留的時間，主動給予高質量內容按讚與分享，重新校準系統對你興趣的預測。</p>
+<h3>2. 善用「最愛」與自訂清單（Lists）</h3>
+<p>包含 X（前 Twitter）、Instagram 與 Facebook 等多數主流平台，皆提供將特定帳號加入「最愛」或自訂「名單」的功能。善用這些篩選模式，能直接切換至非演算法干擾的純時間軸模式，只觀看核心親友或重要知識來源的更新。</p>
+<h3>3. 定期執行數位「斷捨離」</h3>
+<p>定期檢視並無情清理追蹤清單。取消追蹤或靜音那些不再引發共鳴、持續散布負能量或早已停止互動的帳號。動態牆上的雜音越少，留給高價值資訊的空間就越多。</p>
+<p>社群媒體應該是拓展視野與維繫連結的工具，而非被演算法牽著鼻子走的牢籠。透過刻意調整與使用習慣的改變，你完全可以在保留社群便利的同時，打造更健康清爽的數位空間。</p>
+        <div class="original-link">原始來源：<a href="https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/" target="_blank" rel="noopener">How to regain control of your feed if you’re sticking with social media</a></div>
+    </div>
+</article>
+
+        <footer>
+            <div class="footer-left">AI Observatory  Daily AI News Auto-Curated by AI</div>
+            <div class="footer-right">由 AI 自動生成 &middot; <a href="https://github.com" target="_blank">GitHub Pages</a></div>
+        </footer>
+    </div>
+    
+</body>
+</html>
