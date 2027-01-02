@@ -54,12 +54,6 @@ def main():
     ai_cfg = config.get("ai", {})
     key = ai_cfg.get("gemini_api_key", "")
 
-    # 清除舊的 seen_ids 以確保重新抓取
-    seen_file = Path("data/seen_ids.json")
-    if seen_file.exists():
-        seen_file.unlink()
-        logger.info("Cleared seen_ids.json")
-
     if not key or key.startswith("${"):
         logger.error("GEMINI_API_KEY not set! Check repo Settings > Secrets > Actions")
         raise SystemExit(1)
@@ -68,21 +62,30 @@ def main():
     logger.info(f"Model: {ai_cfg.get('gemini_model', 'unknown')}")
     logger.info(f"Feeds: {len(config.get('feeds', []))}")
 
-    new_articles = ArticleScraper(config).scrape_all()
+    scraper = ArticleScraper(config)
+    new_articles = scraper.scrape_all()
     logger.info(f"Scraped {len(new_articles)} new articles")
 
     if new_articles:
         processed = AIProcessor(config).process_batch(new_articles)
         logger.info(f"Processed {len(processed)} articles")
+        if not processed:
+            logger.error(
+                "Fetched %d articles, but 0 were processed successfully",
+                len(new_articles),
+            )
+            raise SystemExit(1)
         existing = load_existing()
         existing_ids = set(a["id"] for a in existing)
         added = 0
         for a in processed:
             if a["id"] not in existing_ids:
                 existing.append(a)
+                existing_ids.add(a["id"])
                 added += 1
         logger.info(f"Added {added} new, total {len(existing)}")
         save_articles(existing)
+        scraper.mark_seen([a["id"] for a in processed])
     else:
         logger.info("No new articles found")
 

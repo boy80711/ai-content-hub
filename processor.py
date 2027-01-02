@@ -59,8 +59,10 @@ class AIProcessor:
         return None
 
     def process_article(self, article):
+        article_id = article.get("id", "unknown")
         content = article.get("content", "")
         if len(content) < 50:
+            logger.warning("Skipping article %s: content too short (%d chars)", article_id, len(content))
             return None
         prompt = USER_PROMPT.format(
             title=article["title"],
@@ -71,10 +73,11 @@ class AIProcessor:
         try:
             raw = self._call_gemini(prompt)
         except (genai_errors.APIError, httpx2.HTTPError, OSError) as e:
-            logger.error("API failed: %s", e)
+            logger.error("API failed for article %s: %s", article_id, e)
             return None
         result = self._extract_json(raw)
         if not isinstance(result, dict):
+            logger.error("Unparseable AI output for article %s", article_id)
             return None
         return {
             "id": article["id"],
